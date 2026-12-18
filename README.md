@@ -16,7 +16,7 @@
 
 I'm a fourth-year Mechanical Engineering student at Universiti Kebangsaan Malaysia (UKM). I like building the bridge between hardware and data: IoT devices and robots, plus the dashboards and AI models that make sense of what they sense.
 
-I'm a research assistant on the Things Sentral IoT smart plug project. I recently interned as a package engineer at Sandisk, modelling System-in-Package designs in ANSYS and SolidWorks. I've also trained 60+ students in IoT at UKM and ITB Bandung. Away from the desk I'm a travel soul with a backpack, a camera and a curious mind.
+I'm a research assistant on the Things Sentral IoT project. I've interned as a package engineer at Sandisk, modelling System-in-Package designs in ANSYS and SolidWorks. I've also trained 60+ students in IoT at UKM and ITB Bandung. Away from the desk I'm a travel soul with a backpack, a camera and a curious mind.
 
 - **Build it for real.** Prototype, 3D print, test, then iterate until it works on the bench, not only on slides.
 - **Let the data speak.** Sensors, models and dashboards that turn readings into decisions.
