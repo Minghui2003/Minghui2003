@@ -26,7 +26,8 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
 <summary><b>Highlights</b></summary>
 <br>
 
-- **National Champion**, ASEAN Data Science Explorers 2026: BEACON, Malaysia's 1st place out of 120 teams, then Regional Finalist in Manila
+- **1st Runner-Up (Regional)**, ASEAN Data Science Explorers 2026 Regional Finals, Manila: BEACON, USD 1,500
+- **National Winner & Champion**, ASEAN Data Science Explorers 2026, Malaysia: BEACON, 1st place out of 120 teams, USD 1,000
 - **Bronze Prize**, i-CAPS 2026 at Jeonbuk National University, Korea: Mudo smart hazard detection plug
 - **Gold Medal**, 6th Sustainability Challenge, UKM: IoT smart plug for energy savings
 - **ASEAN Finalist**, China-ASEAN Innovation Camp 2025: one of 7 finalists from 54 teams
