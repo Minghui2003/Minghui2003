@@ -20,7 +20,7 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
 
 - **Build it for real.** Prototype, 3D print, test, then iterate until it works on the bench, not only on slides.
 - **Let the data speak.** Sensors, models and dashboards that turn readings into decisions.
-- **Learn out loud.** Teach, compete, collaborate. Still learning, still improving, still becoming.
+- **Data analysis & AI.** Clean the data, find the pattern, then train models like U-Net and XGBoost that turn it into insight.
 
 <details>
 <summary><b>Highlights</b></summary>
