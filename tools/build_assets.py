@@ -185,6 +185,100 @@ SPR_PAL = {'K': '#4a2e3a', 'k': '#7a4c5e', 'h': '#6e3f36', 'H': '#94584a', 'S': 
            'D': '#1e141a', 'E': '#2a1820', 'W': '#ffffff'}
 
 # =====================================================================
+# CHRISTMAS LAYER for the banner (set XMAS = False to turn it off)
+# =====================================================================
+XMAS = True
+
+def xmas_layers(PX, SX, SY):
+    """Returns (css, back, hat, front) SVG fragments."""
+    import random
+    rnd = random.Random(25)
+    css = '''
+  .sf { animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+  @keyframes fall { from { transform: translateY(-24px); } to { transform: translateY(344px); } }
+  .sw { animation: sway 3.2s ease-in-out infinite alternate; }
+  .sw2 { animation-duration: 4.4s; animation-delay: -1.6s; }
+  @keyframes sway { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+  .bl0 { animation: bl 1.6s steps(1, end) infinite; }
+  .bl1 { animation: bl 1.6s steps(1, end) -.8s infinite; }
+  @keyframes bl { 0% { opacity: 1; } 50% { opacity: .25; } }
+  .glow0 { animation: bl 1.6s steps(1, end) infinite; } .glow1 { animation: bl 1.6s steps(1, end) -.8s infinite; }
+  .star { animation: star 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes star { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .7; } }
+  .orn0 { animation: bl 1.2s steps(1, end) infinite; } .orn1 { animation: bl 1.2s steps(1, end) -.6s infinite; }
+  .hx1 { animation: hx1 9.6s steps(1, end) infinite; } .hx2 { animation: hx2 9.6s steps(1, end) infinite; }
+  @keyframes hx1 { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes hx2 { 0% { opacity: 0; } 50% { opacity: 1; } }'''
+    # --- fairy lights along the top edge ---
+    lights = ''
+    cols = [ROSE, '#ffd166', MINT, '#8fb8ff', PEACH]
+    k = 0
+    for i in range(8):
+        x0, x1 = i * 150, (i + 1) * 150
+        lights += '<path d="M%d 6 Q %d 34 %d 6" fill="none" stroke="#5a3a4a" stroke-width="1.5"/>' % (x0, (x0 + x1) / 2, x1)
+        for t in (0.18, 0.5, 0.82):
+            x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (x0 + x1) / 2 + t * t * x1
+            y = (1 - t) ** 2 * 6 + 2 * (1 - t) * t * 34 + t * t * 6
+            c = cols[k % len(cols)]
+            cl = 'bl%d' % (k % 2)
+            lights += ('<g class="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="%s" fill-opacity=".22"/>' % (cl, x, y + 5, c) +
+                       '<rect x="%.1f" y="%.1f" width="4" height="3" fill="#7a5a68"/>' % (x - 2, y - 1) +
+                       '<rect x="%.1f" y="%.1f" width="6" height="7" rx="2" fill="%s"/></g>' % (x - 3, y + 2, c))
+            k += 1
+    # --- snowy ground ---
+    ground = ('<path d="M0 304 C 120 292, 220 312, 360 300 S 600 290, 760 302 S 980 288, 1060 296 S 1160 306, 1200 298 L1200 320 L0 320 Z" fill="#fbeef4" fill-opacity=".92"/>'
+              '<path d="M0 312 C 160 304, 300 318, 480 310 S 820 304, 1000 312 S 1140 308, 1200 310 L1200 320 L0 320 Z" fill="#ffffff" fill-opacity=".6"/>')
+    # --- pixel christmas tree ---
+    tree = ['......#......', '.....###.....', '....#####....', '.....###.....', '....#####....', '...#######...',
+            '....#####....', '...#######...', '..#########..', '...#######...', '..#########..', '.###########.',
+            '#############', '.....TTT.....', '.....TTT.....']
+    TP, TX, TY = 6, 852, 210
+    tsvg = '<g shape-rendering="crispEdges">' + pixels(tree, {'#': '#3f8f5a', 'T': '#7a4a36'}, TP, TX, TY)
+    # garland highlights
+    for x, y in [(6, 2), (5, 5), (8, 7), (3, 8), (6, 10), (9, 10), (2, 11), (11, 12), (4, 12)]:
+        tsvg += '<rect x="%d" y="%d" width="%d" height="%d" fill="#6dbf6a"/>' % (TX + x * TP, TY + y * TP, TP, TP)
+    orns = [(5, 2, ROSE), (7, 4, '#ffd166'), (4, 6, '#8fb8ff'), (8, 6, ROSE), (5, 8, '#ffd166'), (9, 8, MINT),
+            (3, 10, ROSE), (7, 10, '#8fb8ff'), (10, 11, '#ffd166'), (5, 12, PINK), (1, 12, '#ffd166'), (8, 12, ROSE)]
+    for i, (x, y, c) in enumerate(orns):
+        tsvg += '<rect class="orn%d" x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (i % 2, TX + x * TP + 1, TY + y * TP + 1, TP - 2, TP - 2, c)
+    star = pixels(['..#..', '#####', '.###.', '##.##'], {'#': '#ffd166'}, 4, TX + 6 * TP + 3 - 10, TY - 16)
+    tsvg += '<g class="star">%s</g></g>' % star
+    # --- gift box ---
+    gift = ['.#.#.', '..#..', '#####', '##R##', '##R##', '##R##']
+    gsvg = '<g shape-rendering="crispEdges">' + pixels(gift, {'#': PINK, 'R': '#ffd166'}, 5, 800, 270) + \
+           pixels(['.#.#.', '..#..'], {'#': '#ffd166'}, 5, 800, 270) + '</g>'
+    gsvg += '<g shape-rendering="crispEdges">' + pixels(['####', '#RR#', '####'], {'#': MINT, 'R': '#ffffff'}, 5, 828, 280) + '</g>'
+    # --- santa hat (sprite coords, rows above the hair) ---
+    hat_cells = []
+    def hrow(y, a, b, c):
+        for x in range(a, b + 1): hat_cells.append((x, y, c))
+    hrow(-6, 14, 16, 'r'); hrow(-5, 12, 17, 'r'); hrow(-4, 10, 17, 'r'); hrow(-3, 9, 17, 'r'); hrow(-2, 8, 16, 'r')
+    hrow(-4, 18, 19, 'r'); hrow(-3, 18, 20, 'r'); hrow(-2, 19, 20, 'r')
+    hrow(-1, 6, 18, 'w'); hrow(0, 6, 18, 'w')
+    for x, y in [(15, -6), (16, -5), (17, -4), (17, -3), (16, -2)]: hat_cells.append((x, y, 'd'))
+    for x, y in [(20, -1), (21, -1), (20, 0), (21, 0), (21, 1), (22, 0)]: hat_cells.append((x, y, 'w'))
+    hc = {'r': '#e8485f', 'd': '#b8304a', 'w': '#fff6fa'}
+    hat = ''.join('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % ((x + 2) * PX, y * PX, PX, PX, hc[c]) for x, y, c in hat_cells)
+    # --- falling snow ---
+    snow = ''
+    for i in range(48):
+        x = rnd.uniform(10, 1190)
+        d = rnd.uniform(7, 15)
+        dl = -rnd.uniform(0, d)
+        big = rnd.random() < 0.3
+        op = rnd.uniform(.5, .95)
+        if big:
+            flake = ('<rect x="%.1f" y="0" width="2" height="6" fill="#fff"/><rect x="%.1f" y="2" width="6" height="2" fill="#fff"/>' % (x + 2, x))
+        else:
+            s = rnd.choice([2, 3, 3, 4])
+            flake = '<rect x="%.1f" y="0" width="%d" height="%d" fill="#fff"/>' % (x, s, s)
+        snow += ('<g class="sf" style="animation-duration:%.1fs;animation-delay:%.1fs" opacity="%.2f"><g class="sw%s">%s</g></g>'
+                 % (d, dl, op, ' sw2' if i % 2 else '', flake))
+    back = lights + ground + tsvg + gsvg
+    front = '<g shape-rendering="crispEdges">' + snow + '</g>'
+    return css, back, hat, front
+
+# =====================================================================
 # 2. BANNER (1200 x 320)
 # =====================================================================
 def banner():
@@ -207,17 +301,19 @@ def banner():
         texts.append('<text class="typed" x="%d" y="%d" textLength="%.1f" lengthAdjust="spacingAndGlyphs" clip-path="url(#cl%d)">%s</text>' % (X, Y, w, i, esc(s)))
         carets.append('<g id="k%d"><rect class="caret" x="%d" y="%d" width="12" height="28" rx="1"/></g>' % (i, X + 1, Y - 23))
 
-    PX, SX, SY = 7, 948, 34
+    PX, SX, SY = 7, 948, (48 if XMAS else 34)
+    x_css, x_back, x_hat, x_front = xmas_layers(PX, SX, SY) if XMAS else ('', '', '', '')
     sprite = (
         '<g class="bob">'
         + pixels(base, SPR_PAL, PX)
+        + x_hat
         + '<g class="eo">' + pixels(eye_open, SPR_PAL, PX) + '</g>'
         + '<g class="ec">' + pixels(eye_closed, SPR_PAL, PX) + '</g>'
         + '<g class="wa">' + pixels(arm_a, SPR_PAL, PX) + '</g>'
         + '<g class="wb">' + pixels(arm_b, SPR_PAL, PX) + '</g>'
         + '</g>')
     # pixel speech bubble, stepped corners
-    bx, by, bw, bh, p = 770, 58, 168, 60, 6
+    bx, by, bw, bh, p = (742, 58, 196, 60, 6) if XMAS else (770, 58, 168, 60, 6)
     bubble = (
         '<g class="pop">'
         '<rect x="%d" y="%d" width="%d" height="%d" fill="#120a10"/>' % (bx + p, by - p, bw - 2 * p, bh + 2 * p) +
@@ -228,7 +324,9 @@ def banner():
         '<rect x="%d" y="%d" width="18" height="6" fill="#fff0f6"/>' % (bx + bw - 6, by + 30) +
         '<rect x="%d" y="%d" width="12" height="6" fill="#fff0f6"/>' % (bx + bw + 6, by + 36) +
         '<rect x="%d" y="%d" width="6" height="6" fill="#fff0f6"/>' % (bx + bw + 18, by + 42) +
-        '<text class="hello" x="%d" y="%d" text-anchor="middle">Hello!</text>' % (bx + bw // 2 - 8, by + 40) +
+        (('<text class="hello hx1" x="%d" y="%d" text-anchor="middle">Hello!</text>' % (bx + bw // 2 - 12, by + 40) +
+          '<text class="hello hx2" x="%d" y="%d" text-anchor="middle" style="font-size:21px">Merry Xmas!</text>' % (bx + bw // 2 - 14, by + 38)) if XMAS else
+         '<text class="hello" x="%d" y="%d" text-anchor="middle">Hello!</text>' % (bx + bw // 2 - 8, by + 40)) +
         pixels(PIXEL_HEART, {'#': ROSE}, 3, bx + bw - 40, by + 21) +
         '</g>')
     sparks = ''
@@ -273,6 +371,7 @@ def banner():
   @keyframes tw { 0%% { opacity: 0; } 30%% { opacity: 1; } 60%% { opacity: .35; } 100%% { opacity: 0; } }
   %s
   %s
+  %s
 </style>
 <defs>
   <pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="2" height="2" fill="%s" fill-opacity=".14"/></pattern>
@@ -290,6 +389,7 @@ def banner():
 <rect width="1200" height="320" fill="url(#g2)"/>
 <circle cx="1056" cy="168" r="122" fill="none" stroke="%s" stroke-opacity=".25" stroke-dasharray="4 8"/>
 %s
+%s
 <g class="in d1"><text class="hi" x="100" y="92">HI THERE, I&#8217;M</text></g>
 <g class="in d2"><text class="name" x="96" y="166">Wong Ming Hui<tspan>.</tspan></text></g>
 <g class="in d3">
@@ -302,11 +402,12 @@ def banner():
   <g transform="translate(%d %d)" shape-rendering="crispEdges">%s</g>
   <g shape-rendering="crispEdges">%s</g>
 </g>
+%s
 </g>
 <rect x=".5" y=".5" width="1199" height="319" rx="28" fill="none" stroke="%s"/>
 </svg>''' % (FONT_CSS, MONO, PINK, SANS, TEXT, PINK, MONO, BODY, MONO, PINK, PINK, SANS, ROSE,
-             '\n  '.join(css), tw_css, BLUSH, PINK, ROSE, ROSE, PEACH, LAV, PEACH, ''.join(clips), BG, PINK, sparks,
-             Y, ''.join(texts), ''.join(carets), SX + 14 * PX, SY + 36 * PX + 6, SX, SY, sprite, bubble, STROKE)
+             '\n  '.join(css), tw_css, x_css, BLUSH, PINK, ROSE, ROSE, PEACH, LAV, PEACH, ''.join(clips), BG, PINK, sparks, x_back,
+             Y, ''.join(texts), ''.join(carets), SX + 14 * PX, SY + 36 * PX + 6, SX, SY, sprite, bubble, x_front, STROKE)
     save('banner.svg', svg)
 
 # =====================================================================
