@@ -41,7 +41,7 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
 ### Featured
 
 <a href="https://beacon-relief.vercel.app/">
-  <img src="assets/project-beacon.svg" width="100%" alt="BEACON Crisis AI, National Champion of ASEAN Data Science Explorers 2026, built with Joe: an offline mesh network and edge-AI pipeline for flood crisis dispatch, with U-Net depth segmentation, XGBoost risk scoring and a live command map.">
+  <img src="assets/project-beacon.svg" width="100%" alt="BEACON Crisis AI, National Champion and Regional 1st Runner-Up of ASEAN Data Science Explorers 2026, built with Joe: an offline mesh network and edge-AI pipeline for flood crisis dispatch, with U-Net depth segmentation, XGBoost risk scoring and a live command map.">
 </a>
 
 <img src="assets/divider.svg" width="100%" alt="">

@@ -572,12 +572,12 @@ def beacon():
            '<text class="ax" x="173" y="10" text-anchor="middle" style="font-size:9px">2 m</text>' +
            '</g></g>')
     right = metric_block(vals, subs, A, '', pill_labels=pills) + bay
-    card('project-beacon.svg', A, 'NATIONAL CHAMPION · ASEAN DSE 2026', 'BEACON', 'Crisis AI',
+    card('project-beacon.svg', A, 'NATIONAL CHAMPION · REGIONAL RUNNER-UP', 'BEACON', 'Crisis AI',
          'Offline mesh network + edge-AI pipeline for flood crisis dispatch:',
          'U-Net depth segmentation, XGBoost risk scoring, live command map.',
          'beacon-relief.vercel.app · built with Joe →', ['U-Net', 'XGBoost', 'Edge AI'],
          'FLOOD INTEL · LIVE', right, css,
-         'BEACON Crisis AI: National Champion of ASEAN Data Science Explorers 2026. An offline mesh network and edge-AI pipeline for flood crisis dispatch with U-Net depth segmentation, XGBoost risk scoring and a live command map.')
+         'BEACON Crisis AI: National Champion and Regional 1st Runner-Up of ASEAN Data Science Explorers 2026. An offline mesh network and edge-AI pipeline for flood crisis dispatch with U-Net depth segmentation, XGBoost risk scoring and a live command map.')
 
 # ---------- FUZZY ----------
 def fuzzy():
