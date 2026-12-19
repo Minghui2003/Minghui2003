@@ -66,11 +66,8 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-### Contributions
+### Contribution city
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minghui2003/Minghui2003/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Minghui2003/Minghui2003/output/snake.svg" width="100%" alt="My GitHub contributions, eaten by a pink snake">
-</picture>
+<img src="https://raw.githubusercontent.com/Minghui2003/Minghui2003/output/city.svg" width="100%" alt="Contribution City: my GitHub contributions from the last year as a 3D pink skyline, with a pixel-art me walking past.">
 
 <p align="center"><sub>Thanks for stopping by ♡ Where my feet wander, my code follows.</sub></p>

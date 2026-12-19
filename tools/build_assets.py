@@ -2,9 +2,12 @@
 # Usage (from the repo root):  python tools/build_assets.py . tools/jakarta-font-face.css
 import os, sys, math, html
 
-OUT = sys.argv[1]
-FONT_CSS = open(sys.argv[2], encoding='utf-8-sig').read().strip()
-os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+if __name__ == '__main__' and len(sys.argv) > 2:
+    OUT, FONT_PATH = sys.argv[1], sys.argv[2]
+else:  # imported (e.g. by tools/city.py)
+    OUT, FONT_PATH = os.path.dirname(HERE), os.path.join(HERE, 'jakarta-font-face.css')
+FONT_CSS = open(FONT_PATH, encoding='utf-8-sig').read().strip()
 
 # ---------- tokens ----------
 BG, STROKE = '#1c1118', '#3b2531'
@@ -17,6 +20,7 @@ MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mo
 
 def esc(s): return html.escape(s, quote=False)
 def save(name, s):
+    os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     with open(os.path.join(OUT, 'assets', name), 'w', encoding='utf-8', newline='\n') as f:
         f.write(s)
     print(name, len(s))
@@ -840,4 +844,5 @@ def toolkit():
     svg = svg.replace('from { opacity: 0; transform: translateY(6px); } to { opacity: 1; }', 'from { opacity: 0; } to { opacity: 1; }')
     save('toolkit.svg', svg)
 
-banner(); divider(); beacon(); fuzzy(); quantum(); ur5e(); toolkit()
+if __name__ == '__main__':
+    banner(); divider(); beacon(); fuzzy(); quantum(); ur5e(); toolkit()
