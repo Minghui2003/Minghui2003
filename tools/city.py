@@ -81,7 +81,7 @@ V = (6.6, 4.4)              # one weekday towards the viewer
 def P(w, d, h=0.0):
     return (OX + w * U[0] + d * V[0], OY + w * U[1] + d * V[1] - h)
 
-TOPS = ['#46303d', '#7a3560', '#b8487f', '#f06292', '#ffb3cf']
+TOPS = ['#4a2226', '#8a2530', '#c8343c', '#ff6b3d', '#ffd166'] if B.CNY else ['#46303d', '#7a3560', '#b8487f', '#f06292', '#ffb3cf']
 def shade(hexc, k):
     r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
     return '#%02x%02x%02x' % (int(r * k), int(g * k), int(b * k))
@@ -158,6 +158,8 @@ hat = ''
 x_css, snow = '', ''
 if B.XMAS:
     x_css, _, hat, snow = B.xmas_layers(PX, 0, 0)
+elif B.CNY:
+    x_css, _, hat, snow = B.cny_layers(PX, 0, 0)
 walker = ('<g class="bob">' + hat + B.pixels(B.base, B.SPR_PAL, PX) +
           '<g class="eo">' + B.pixels(B.eye_open, B.SPR_PAL, PX) + '</g>' +
           '<g class="ec">' + B.pixels(B.eye_closed, B.SPR_PAL, PX) + '</g>' +
@@ -173,6 +175,18 @@ moon = B.pixels(['..####..', '.###..#.', '####....', '###.....', '###.....', '##
 stars = ''.join('<rect class="st s%d" x="%d" y="%d" width="%d" height="%d" fill="#fff"/>' % (i % 3, x, y, s, s)
                 for i, (x, y, s) in enumerate([(640, 46, 2), (720, 92, 3), (812, 40, 2), (905, 78, 2), (990, 52, 3),
                                                 (1060, 110, 2), (1170, 128, 2), (560, 120, 2), (860, 130, 2)]))
+
+cny_sky = ''
+if B.CNY:
+    for i, (x, ln, sz) in enumerate([(600, 26, 4), (760, 14, 5), (930, 32, 4), (1100, 18, 5)]):
+        cny_sky += ('<g class="swing swing%d" style="transform-origin:%dpx 0px">' % (1 + i % 3, x) +
+                    '<line x1="%d" y1="0" x2="%d" y2="%d" stroke="%s" stroke-width="1.5"/>' % (x, x, ln, B.GOLD) +
+                    '<circle class="glowL" cx="%d" cy="%.1f" r="%d" fill="#ff6b3d" fill-opacity=".22"/>' % (x, ln + 6.5 * sz, 7 * sz) +
+                    B.lantern_px(x, ln, sz) + '</g>')
+    for cx, cy, r, d in [(680, 110, 30, 0), (1010, 80, 24, 1.4), (1150, 150, 20, 2.6)]:
+        rays = ''.join('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>' % (
+            cx, cy, cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)), B.GOLD if a % 60 else '#ff6b5e') for a in range(0, 360, 30))
+        cny_sky += '<g class="fw" style="animation-delay:%.1fs">%s</g>' % (d, rays)
 
 # ---------------------------------------------------------------- stats panel
 def tile(x, y, label, value, sub, col):
@@ -252,7 +266,7 @@ svg = '''<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox=
              B.FONT_CSS, B.SANS, B.MUTED, B.TEXT, B.PINK, B.BODY, B.MUTED, B.MUTED,
              walk_css, x_css,
              B.ROSE, B.LAV, B.LAV, W, H,
-             W, H, B.BG, W, H, moon, stars, skyline,
+             W, H, B.BG, W, H, (cny_sky if B.CNY else moon), stars, skyline,
              ground, road, dashes, ''.join(towers), beacon, walker, snow, panel, legend,
              W - 1, H - 1, B.STROKE, W - 17, H - 17, B.PINK)
 

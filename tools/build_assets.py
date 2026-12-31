@@ -15,6 +15,11 @@ BAY, BAYS = '#24161f', '#3a2430'
 TILE = '#26171f'
 TEXT, BODY, MUTED, FAINT = '#fff4f8', '#dcc2cf', '#a08593', '#4a3040'
 PINK, ROSE, BLUSH, LAV, PEACH, MINT = '#ff8fb8', '#f06292', '#ffc2d9', '#c9a7f5', '#ffc4a8', '#9fe3c9'
+THEME = 'cny'   # 'pink' = normal look, 'xmas' = Christmas, 'cny' = Chinese New Year
+if THEME == 'cny':   # red + gold everywhere (accents keep their roles: PINK main, LAV gold, MINT jade)
+    BG, STROKE, BAY, BAYS, TILE = '#1e0a0c', '#5c1f24', '#2a1013', '#4a1a1e', '#2c1115'
+    TEXT, BODY, MUTED, FAINT = '#fff6e8', '#f2d3c0', '#c09080', '#5a2626'
+    PINK, ROSE, BLUSH, LAV, PEACH, MINT = '#ff6b5e', '#e8323c', '#ffc9a8', '#ffd166', '#ffb15c', '#7fd1a8'
 SANS = "'Jakarta', -apple-system, 'Segoe UI', Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
@@ -191,7 +196,8 @@ SPR_PAL = {'K': '#4a2e3a', 'k': '#7a4c5e', 'h': '#6e3f36', 'H': '#94584a', 'S': 
 # =====================================================================
 # CHRISTMAS LAYER for the banner (set XMAS = False to turn it off)
 # =====================================================================
-XMAS = True
+XMAS = THEME == 'xmas'
+CNY = THEME == 'cny'
 
 def xmas_layers(PX, SX, SY):
     """Returns (css, back, hat, front) SVG fragments."""
@@ -283,11 +289,114 @@ def xmas_layers(PX, SX, SY):
     return css, back, hat, front
 
 # =====================================================================
+# CHINESE NEW YEAR LAYER (set THEME = 'pink' to go back to the normal look)
+# =====================================================================
+GOLD, RED, JADE = '#ffd166', '#e8323c', '#7fd1a8'
+CJK = "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif"
+
+def lantern_px(cx, top, s, body_rows=4, cls=''):
+    """Classic red CNY lantern (gold caps + tassel), cx = centre x, top = y of the string top."""
+    out = '<g class="%s">' % cls if cls else '<g>'
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - s / 2, top, s, s * 2, GOLD)
+    y = top + 2 * s
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - 2.5 * s, y, 5 * s, s, GOLD)
+    y += s
+    for r in range(body_rows):
+        wdt = 7 if 0 < r < body_rows - 1 else 6
+        out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - wdt * s / 2, y, wdt * s, s, RED)
+        out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#ff6b5e"/>' % (cx - wdt * s / 2 + s, y, s, s)
+        out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#b81d2a"/>' % (cx - s / 2, y, s, s)
+        y += s
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - 2.5 * s, y, 5 * s, s, GOLD)
+    y += s
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - s / 2, y, s, s, GOLD)
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - 1.5 * s, y + s, 3 * s, s * 2, GOLD)
+    return out + '</g>'
+
+def cny_layers(PX, SX, SY):
+    """Returns (css, back, overlay-in-sprite, front)."""
+    import random
+    rnd = random.Random(2027)
+    css = '''
+  .sf { animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+  @keyframes fall { from { transform: translateY(-24px); } to { transform: translateY(344px); } }
+  .sw { animation: sway 3.2s ease-in-out infinite alternate; } .sw2 { animation-duration: 4.4s; animation-delay: -1.6s; }
+  @keyframes sway { from { transform: translateX(-8px) rotate(-20deg); } to { transform: translateX(8px) rotate(20deg); } }
+  .swing { animation: swing 2.6s ease-in-out infinite alternate; }
+  .swing2 { animation-duration: 3.1s; animation-delay: -1.2s; } .swing3 { animation-duration: 2.2s; animation-delay: -.7s; }
+  @keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  .hold { animation: hold 1.8s ease-in-out infinite alternate; transform-origin: %.1fpx %.1fpx; }
+  @keyframes hold { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  .fw { animation: fw 3.6s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+  @keyframes fw { 0%% { transform: scale(.1); opacity: 1; } 55%% { transform: scale(1); opacity: .9; } 100%% { transform: scale(1.15); opacity: 0; } }
+  .fc { animation: fc .5s steps(1, end) infinite; } .fc1 { animation-delay: -.25s; }
+  @keyframes fc { 50%% { opacity: .35; } }
+  .glowL { animation: glowL 2.4s ease-in-out infinite alternate; }
+  @keyframes glowL { from { opacity: .35; } to { opacity: .8; } }
+  .hx1 { animation: hx1 9.6s steps(1, end) infinite; } .hx2 { animation: hx2 9.6s steps(1, end) infinite; }
+  @keyframes hx1 { 0%% { opacity: 1; } 50%% { opacity: 0; } }
+  @keyframes hx2 { 0%% { opacity: 0; } 50%% { opacity: 1; } }''' % (0.5 * PX + 1 * PX, 26 * PX)
+    back = ''
+    # --- hanging lanterns along the top edge, swinging from their strings ---
+    for i, (x, ln, s) in enumerate([(36, 30, 5), (520, 18, 4), (612, 40, 5), (700, 14, 4), (1168, 34, 5)]):
+        back += ('<g class="swing swing%d" style="transform-origin:%dpx 0px">' % (1 + i % 3, x) +
+                 '<line x1="%d" y1="0" x2="%d" y2="%d" stroke="%s" stroke-width="1.5"/>' % (x, x, ln, GOLD) +
+                 '<circle class="glowL" cx="%d" cy="%.1f" r="%d" fill="#ff6b3d" fill-opacity=".25"/>' % (x, ln + 6.5 * s, 7 * s) +
+                 lantern_px(x, ln, s) + '</g>')
+    # --- firecracker string at the right edge ---
+    fx = 1120
+    fc = '<line x1="%d" y1="0" x2="%d" y2="150" stroke="%s" stroke-width="1.5"/>' % (fx, fx, GOLD)
+    for k in range(9):
+        y = 12 + k * 15
+        side = -1 if k % 2 else 1
+        fc += '<g class="fc fc%d"><rect x="%d" y="%d" width="10" height="5" rx="1" fill="%s"/><rect x="%d" y="%d" width="2" height="5" fill="%s"/></g>' % (
+            k % 2, fx + (2 if side > 0 else -12), y, RED, fx + (10 if side > 0 else -12), y, GOLD)
+    fc += '<g class="fc"><rect x="%d" y="152" width="4" height="4" fill="#fff3b0"/><rect x="%d" y="156" width="2" height="2" fill="%s"/></g>' % (fx - 2, fx + 3, GOLD)
+    back += '<g class="swing swing2" style="transform-origin:%dpx 0px" shape-rendering="crispEdges">%s</g>' % (fx, fc)
+    # --- fireworks ---
+    def burst(cx, cy, r, col, delay):
+        rays = ''
+        for a in range(0, 360, 30):
+            x2, y2 = cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))
+            rays += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>' % (cx, cy, x2, y2, col)
+            rays += '<rect x="%.1f" y="%.1f" width="3" height="3" fill="%s"/>' % (x2 - 1.5, y2 - 1.5, col)
+        return '<g class="fw" style="animation-delay:%.1fs">%s</g>' % (delay, rays)
+    back += burst(860, 190, 34, GOLD, 0) + burst(1150, 250, 26, '#ff6b5e', 1.3) + burst(470, 60, 22, GOLD, 2.2) + burst(760, 250, 18, '#ffb15c', 3.0)
+    # --- 福 diamond sign ---
+    back += ('<g transform="translate(700 250) rotate(45)"><rect x="-26" y="-26" width="52" height="52" rx="4" fill="%s" stroke="%s" stroke-width="2"/></g>' % (RED, GOLD) +
+             '<text x="700" y="262" text-anchor="middle" style="font-family:%s;font-weight:900;font-size:34px;fill:%s">福</text>' % (CJK, GOLD))
+    # --- mandarin oranges by her feet ---
+    oranges = ''
+    for ox, oy in [(898, 278), (918, 284), (906, 266)]:
+        oranges += pixels(['.###.', '#####', '#####', '#####', '.###.'], {'#': '#ff9a1f'}, 4, ox, oy)
+        oranges += '<rect x="%d" y="%d" width="4" height="4" fill="#ffc46b"/>' % (ox + 4, oy + 4)
+        oranges += '<rect x="%d" y="%d" width="8" height="4" fill="%s"/>' % (ox + 8, oy - 4, JADE)
+    back += '<g shape-rendering="crispEdges">%s</g>' % oranges
+    # --- the lantern she holds on a little stick (sprite coords, OX = 2) ---
+    def sp(x, y, w=1, h=1, c=GOLD): return '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % ((x + 2) * PX, y * PX, w * PX, h * PX, c)
+    stick = sp(2, 29) + sp(1, 28) + sp(0, 27) + sp(-1, 26)
+    held = ('<g class="hold">' + sp(-1, 27) + sp(-3, 28, 5) +
+            ''.join(sp(-4, y, 7, 1, RED) + sp(-3, y, 1, 1, '#ff6b5e') + sp(-1, y, 1, 1, '#b81d2a') for y in (29, 30, 31, 32)) +
+            sp(-3, 33, 5) + sp(-1, 34) + sp(-2, 35, 3) + '</g>')
+    overlay = stick + held
+    # --- falling gold coins + plum blossom petals ---
+    front = ''
+    for i in range(44):
+        x = rnd.uniform(10, 1190); d = rnd.uniform(7, 15); dl = -rnd.uniform(0, d); op = rnd.uniform(.55, .95)
+        if i % 3 == 0:   # gold coin with a square hole
+            f = '<rect x="%.1f" y="0" width="6" height="6" rx="1" fill="%s"/><rect x="%.1f" y="2" width="2" height="2" fill="#8a5a10"/>' % (x, GOLD, x + 2)
+        else:            # plum blossom petal
+            s = rnd.choice([3, 4])
+            f = '<rect x="%.1f" y="0" width="%d" height="%d" rx="1.5" fill="%s"/>' % (x, s, s, rnd.choice(['#ff9eb5', '#ffc2d1', '#ff6b8a']))
+        front += '<g class="sf" style="animation-duration:%.1fs;animation-delay:%.1fs" opacity="%.2f"><g class="sw%s">%s</g></g>' % (d, dl, op, ' sw2' if i % 2 else '', f)
+    return css, back, overlay, '<g shape-rendering="crispEdges">' + front + '</g>'
+
+# =====================================================================
 # 2. BANNER (1200 x 320)
 # =====================================================================
 def banner():
     lines = ['mechanical engineering @ UKM', 'IoT, robotics & edge-AI builder',
-             'national champion, ASEAN DSE 2026', 'backpack, camera, curious mind']
+             'national champion, ASEAN DSE 2026', ('gong xi fa cai, happy 2027!' if CNY else 'backpack, camera, curious mind')]
     CW, T, X, Y = 15.6, 16.0, 100, 238
     css = []
     clips, texts, carets = [], [], []
@@ -306,7 +415,7 @@ def banner():
         carets.append('<g id="k%d"><rect class="caret" x="%d" y="%d" width="12" height="28" rx="1"/></g>' % (i, X + 1, Y - 23))
 
     PX, SX, SY = 7, 948, (48 if XMAS else 34)
-    x_css, x_back, x_hat, x_front = xmas_layers(PX, SX, SY) if XMAS else ('', '', '', '')
+    x_css, x_back, x_hat, x_front = xmas_layers(PX, SX, SY) if XMAS else (cny_layers(PX, SX, SY) if CNY else ('', '', '', ''))
     sprite = (
         '<g class="bob">'
         + pixels(base, SPR_PAL, PX)
@@ -317,7 +426,7 @@ def banner():
         + '<g class="wb">' + pixels(arm_b, SPR_PAL, PX) + '</g>'
         + '</g>')
     # pixel speech bubble, stepped corners
-    bx, by, bw, bh, p = (742, 58, 196, 60, 6) if XMAS else (770, 58, 168, 60, 6)
+    bx, by, bw, bh, p = (742, 58, 196, 60, 6) if (XMAS or CNY) else (770, 58, 168, 60, 6)
     bubble = (
         '<g class="pop">'
         '<rect x="%d" y="%d" width="%d" height="%d" fill="#120a10"/>' % (bx + p, by - p, bw - 2 * p, bh + 2 * p) +
@@ -329,7 +438,8 @@ def banner():
         '<rect x="%d" y="%d" width="12" height="6" fill="#fff0f6"/>' % (bx + bw + 6, by + 36) +
         '<rect x="%d" y="%d" width="6" height="6" fill="#fff0f6"/>' % (bx + bw + 18, by + 42) +
         (('<text class="hello hx1" x="%d" y="%d" text-anchor="middle">Hello!</text>' % (bx + bw // 2 - 12, by + 40) +
-          '<text class="hello hx2" x="%d" y="%d" text-anchor="middle" style="font-size:21px">Merry Xmas!</text>' % (bx + bw // 2 - 14, by + 38)) if XMAS else
+          ('<text class="hello hx2" x="%d" y="%d" text-anchor="middle" style="font-size:21px">Merry Xmas!</text>' % (bx + bw // 2 - 14, by + 38) if XMAS else
+          '<text class="hello hx2" x="%d" y="%d" text-anchor="middle" style="font-family:%s;font-size:25px;font-weight:900">新年快乐!</text>' % (bx + bw // 2 - 14, by + 40, CJK))) if (XMAS or CNY) else
          '<text class="hello" x="%d" y="%d" text-anchor="middle">Hello!</text>' % (bx + bw // 2 - 8, by + 40)) +
         pixels(PIXEL_HEART, {'#': ROSE}, 3, bx + bw - 40, by + 21) +
         '</g>')
@@ -766,6 +876,124 @@ def ur5e():
          'CYCLE TIME · PER CELL', right, css,
          'UR5e Solar Layup: a UR5e cobot picks half-cut solar cells from a conveyor and lays them on module glass in a 2 by 3 grid, driven by custom D-H kinematics in MATLAB and simulated in Webots. Cycle time cut from 13.03 s to 7.52 s per cell.')
 
+# ---------- PCB DRILLING (ACO / PSO / GA) ----------
+def drilling():
+    import random
+    A = LAV
+    lens = [1044.19, 896.42, 804.35, 794.85]
+    vals = ['%.0f' % v for v in lens]
+    subs = ['mm · nearest neighbour', 'mm · genetic algorithm', 'mm · particle swarm', 'mm · ant colony (best)']
+    pills = [('7.7 MIN LATE', ROSE), ('0.2 MIN EARLY', PEACH), ('5.1 MIN EARLY', MINT), ('OPTIMUM', A)]
+    dur, delay = 10.6, -1.7
+    css = sync_css('d', dur, delay, 4, [('bar', ['scaleX(%.3f)' % (v / 1100) for v in lens], ('0 0', 'view-box'))])
+    # 20 holes on a board, toured with nearest neighbour + 2-opt (looks like the optimised route)
+    rnd = random.Random(20)
+    holes = [(rnd.uniform(16, 188), rnd.uniform(14, 110)) for _ in range(20)]
+    home = (10, 116)
+    pts = [home] + holes
+    def dist(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])
+    tour, left = [0], set(range(1, 21))
+    while left:
+        nxt = min(left, key=lambda j: dist(pts[tour[-1]], pts[j])); tour.append(nxt); left.remove(nxt)
+    tour.append(0)
+    improved = True
+    while improved:
+        improved = False
+        for i in range(1, len(tour) - 2):
+            for j in range(i + 1, len(tour) - 1):
+                a, b, c, d = pts[tour[i - 1]], pts[tour[i]], pts[tour[j]], pts[tour[j + 1]]
+                if dist(a, c) + dist(b, d) < dist(a, b) + dist(c, d) - 1e-9:
+                    tour[i:j + 1] = reversed(tour[i:j + 1]); improved = True
+    route = [pts[k] for k in tour]
+    seg = [dist(route[k], route[k + 1]) for k in range(len(route) - 1)]
+    L = sum(seg)
+    T = 7.0
+    # drill head follows the route (88% of the cycle), then pauses at home
+    kf, acc = ['0%% { transform: translate(%.1fpx, %.1fpx); }' % route[0]], 0
+    hole_css = ''
+    for k, s in enumerate(seg):
+        acc += s
+        pc = acc / L * 88
+        kf.append('%.2f%% { transform: translate(%.1fpx, %.1fpx); }' % ((pc,) + route[k + 1]))
+        if k + 1 < len(route) - 1:
+            hole_css += '.h%d { animation: h%d %.1fs steps(1, end) infinite; } @keyframes h%d { 0%% { opacity: 0; } %.2f%% { opacity: 1; } 96%% { opacity: 0; } }\n  ' % (k, k, T, k, pc)
+    kf.append('100%% { transform: translate(%.1fpx, %.1fpx); }' % route[0])
+    css += '''
+  .head { animation: head %.1fs linear infinite; }
+  @keyframes head { %s }
+  .trail { stroke-dasharray: %.1f; animation: trail %.1fs linear infinite; }
+  @keyframes trail { 0%% { stroke-dashoffset: %.1f; } 88%% { stroke-dashoffset: 0; } 96%% { stroke-dashoffset: 0; opacity: 1; } 100%% { stroke-dashoffset: 0; opacity: 0; } }
+  %s''' % (T, ' '.join(kf), L, T, L, hole_css)
+    traces = ''.join('<path d="M%d 0 V30 H%d V124" fill="none" stroke="%s" stroke-opacity=".18"/>' % (x, x + 14, A) for x in (30, 92, 150))
+    poly_pts = ' '.join('%.1f,%.1f' % p for p in route)
+    holes_svg = ''
+    for k, pi in enumerate(tour[1:-1]):
+        x, y = pts[pi]
+        holes_svg += '<circle cx="%.1f" cy="%.1f" r="3.2" fill="#1a0c0e" stroke="%s" stroke-opacity=".6"/>' % (x, y, MUTED)
+        holes_svg += '<circle class="h%d" cx="%.1f" cy="%.1f" r="3.2" fill="%s"/>' % (k, x, y, A)
+    bay = ('<g transform="translate(164 76)"><rect width="204" height="124" rx="14" fill="#13261c" stroke="%s"/>' % BAYS +
+           '<g clip-path="url(#bay)">' + traces +
+           '<rect x="4" y="110" width="12" height="12" rx="2" fill="none" stroke="%s"/><text class="ax" x="20" y="120" style="font-size:9px">H</text>' % A +
+           '<polyline class="trail" points="%s" fill="none" stroke="%s" stroke-width="1.8" stroke-linejoin="round"/>' % (poly_pts, A) +
+           holes_svg +
+           '<g class="head"><circle r="6" fill="none" stroke="#fff" stroke-width="1.4"/><line x1="-9" y1="0" x2="9" y2="0" stroke="#fff" stroke-width="1"/><line x1="0" y1="-9" x2="0" y2="9" stroke="#fff" stroke-width="1"/></g>' +
+           '<text class="ax" x="196" y="14" text-anchor="end" style="font-size:9px">20 HOLES</text></g></g>')
+    right = metric_block(vals, subs, A, '', pill_labels=pills) + bay
+    card('project-drilling.svg', A, 'AI IN MANUFACTURING · ROUTE OPTIMISATION', 'PCB', 'Drilling',
+         'ACO, PSO and GA race a nearest-neighbour baseline for the shortest',
+         'route through 20 holes: 480 boards done 5.61 min before the deadline.',
+         'minghui2003.github.io/PCB_Drilling_ACO_PSO_GA_A202101 →', ['ACO', 'PSO', 'GA'],
+         'ROUTE LENGTH · 20 HOLES', right, css,
+         'PCB Drilling: ant colony, particle swarm and genetic algorithm find the shortest drilling route through 20 holes. ACO reaches the optimum 794.85 mm, so 480 boards finish 5.61 minutes early.')
+
+# ---------- PSO TRAY LOADING ----------
+def pso():
+    import random
+    A = MINT
+    vals = ['0.048', '0.269', '0.852', '82.2%']
+    subs = ['mm · PSO worst error', 'mm · SA worst error', 'ms · PSO mean solve', 'lower error than SA']
+    pills = [('PSO', A), ('SA', PEACH), ('UNDER 20 MS', A), ('PSO WINS', LAV)]
+    dur, delay = 9.8, -6.2
+    css = sync_css('p', dur, delay, 4, [('bar', ['scaleX(%.3f)' % v for v in (0.05, 0.27, 0.85 / 1.2, 0.822)], ('0 0', 'view-box'))])
+    rnd = random.Random(9)
+    SL = 1.3                      # seconds per slot
+    G = 9 * SL
+    cells = [(70 + c * 34, 16 + r * 34) for r in range(3) for c in range(3)]
+    centres = [(x + 15, y + 15) for x, y in cells]
+    tk = ' '.join('%.2f%% { transform: translate(%.1fpx, %.1fpx); }' % (i / 9 * 100, cx, cy) for i, (cx, cy) in enumerate(centres))
+    css += '''
+  .tgt { animation: tgt %.1fs steps(1, end) infinite; }
+  @keyframes tgt { %s }''' % (G, tk)
+    parts = ''
+    for i in range(14):
+        dx, dy = rnd.uniform(-60, 60), rnd.uniform(-40, 40)
+        css += '\n  .q%d { animation: q%d %.1fs cubic-bezier(.2,.7,.2,1) infinite; } @keyframes q%d { 0%% { transform: translate(%.1fpx, %.1fpx); opacity: .2; } 70%% { transform: translate(%.1fpx, %.1fpx); opacity: 1; } 100%% { transform: translate(0, 0); opacity: .9; } }' % (
+            i, i, SL, i, dx, dy, dx * .08, dy * .08)
+        col = A if i % 4 else LAV
+        parts += '<g class="q%d"><rect x="-2" y="-2" width="4" height="4" fill="%s"/></g>' % (i, col)
+    slots = ''
+    for i, (x, y) in enumerate(cells):
+        on = (i + 0.85) / 9 * 100
+        css += '\n  .t%d { animation: t%d %.1fs steps(1, end) infinite; } @keyframes t%d { 0%% { opacity: 0; } %.2f%% { opacity: 1; } 99%% { opacity: 1; } 100%% { opacity: 0; } }' % (i, i, G, i, on)
+        slots += '<rect x="%d" y="%d" width="30" height="30" rx="5" fill="#1a0c0e" stroke="%s"/>' % (x, y, BAYS)
+        slots += '<g class="t%d"><rect x="%d" y="%d" width="22" height="14" rx="2" fill="%s" fill-opacity=".85"/><rect x="%d" y="%d" width="22" height="2" fill="#fff" fill-opacity=".5"/></g>' % (i, x + 4, y + 8, A, x + 4, y + 8)
+    # little 3-joint arm silhouette on the left, pointing at the tray
+    arm = ('<rect x="14" y="100" width="22" height="10" rx="3" fill="%s"/>' % BAYS +
+           '<line x1="25" y1="100" x2="34" y2="58" stroke="#e9eef2" stroke-width="6" stroke-linecap="round"/>' +
+           '<line x1="34" y1="58" x2="60" y2="40" stroke="#e9eef2" stroke-width="5" stroke-linecap="round"/>' +
+           '<circle cx="34" cy="58" r="4" fill="%s"/><circle cx="25" cy="100" r="4" fill="%s"/>' % (A, A))
+    bay = ('<g transform="translate(164 76)"><rect width="204" height="124" rx="14" fill="%s" stroke="%s"/>' % (BAY, BAYS) +
+           '<g clip-path="url(#bay)">' + arm + slots +
+           '<g class="tgt">' + parts + '<circle r="7" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2"/></g>' +
+           '<text class="ax" x="196" y="122" text-anchor="end" style="font-size:9px">3 × 3 TRAY</text></g></g>')
+    right = metric_block(vals, subs, A, '', pill_labels=pills) + bay
+    card('project-pso.svg', A, 'AI IN MANUFACTURING · GROUP 09', 'PSO', 'Tray Loading',
+         'A particle swarm solves inverse kinematics every 20 ms so a 3-joint arm',
+         'loads a 3 × 3 tray: worst error 0.048 mm, 82.2% lower than SA.',
+         'minghui2003.github.io/Group9_PSO_IK →', ['PSO', 'SA', '3-DOF IK'],
+         'SWARM IK · 400 MM/S', right, css,
+         'PSO Tray Loading: particle swarm optimisation solves inverse kinematics for a 3-joint robot arm loading a 3 by 3 tray. Worst error 0.048 mm at 400 mm/s, 82.2 percent lower than simulated annealing.')
+
 # =====================================================================
 # 5. TOOLKIT (1200 x 500)
 # =====================================================================
@@ -845,4 +1073,4 @@ def toolkit():
     save('toolkit.svg', svg)
 
 if __name__ == '__main__':
-    banner(); divider(); beacon(); fuzzy(); quantum(); ur5e(); toolkit()
+    banner(); divider(); beacon(); fuzzy(); drilling(); pso(); quantum(); ur5e(); toolkit()

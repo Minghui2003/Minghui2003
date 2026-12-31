@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Hi there, I'm Wong Ming Hui. A pixel-art me, in round glasses, a pink kebaya nyonya and a batik sarong, waves hello. Mechanical engineering student at UKM, building IoT, robotics and edge-AI projects.">
+  <img src="assets/banner.svg" width="100%" alt="Hi there, I'm Wong Ming Hui. A pixel-art me, in round glasses, a pink kebaya nyonya and a batik sarong, holds a red lantern and waves hello under Chinese New Year lanterns and fireworks. Mechanical engineering student at UKM, building IoT, robotics and edge-AI projects.">
 </p>
 
 <p align="center">
@@ -52,6 +52,12 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
   <a href="https://minghui2003.github.io/Fuzzy_Steering_A202101/"><img src="assets/project-fuzzy.svg" width="100%" alt="Fuzzy Steering: a Mamdani fuzzy controller that picks a steering angle from obstacle distance and speed, with 12 rules, centroid output and an interactive simulator."></a>
 </p>
 <p>
+  <a href="https://minghui2003.github.io/PCB_Drilling_ACO_PSO_GA_A202101/"><img src="assets/project-drilling.svg" width="100%" alt="PCB Drilling: ant colony, particle swarm and genetic algorithm find the shortest drilling route through 20 holes. ACO reaches the optimum 794.85 mm, so 480 boards finish 5.61 minutes early."></a>
+</p>
+<p>
+  <a href="https://minghui2003.github.io/Group9_PSO_IK/"><img src="assets/project-pso.svg" width="100%" alt="PSO Tray Loading: particle swarm optimisation solves inverse kinematics for a 3-joint robot arm loading a 3 by 3 tray. Worst error 0.048 mm at 400 mm/s, 82.2 percent lower than simulated annealing."></a>
+</p>
+<p>
   <a href="https://mingsquantum.mhinstra11.workers.dev/#overview"><img src="assets/project-quantum.svg" width="100%" alt="Quantum FYP: ten specialist AI agents research, build circuits and run real quantum calculations on IBM quantum hardware, then write up the results."></a>
 </p>
 <p>
@@ -70,4 +76,4 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
 
 <img src="https://raw.githubusercontent.com/Minghui2003/Minghui2003/output/city.svg" width="100%" alt="Contribution City: my GitHub contributions from the last year as a 3D pink skyline, with a pixel-art me walking past.">
 
-<p align="center"><sub>Thanks for stopping by ♡ Where my feet wander, my code follows.</sub></p>
+<p align="center"><sub>新年快乐 · 恭喜发财 🧧 Thanks for stopping by ♡ Where my feet wander, my code follows.</sub></p>
