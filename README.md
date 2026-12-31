@@ -49,9 +49,6 @@ I'm a research assistant on the Things Sentral IoT project. I've interned as a p
 ### Projects
 
 <p>
-  <a href="https://minghui2003.github.io/Fuzzy_Steering_A202101/"><img src="assets/project-fuzzy.svg" width="100%" alt="Fuzzy Steering: a Mamdani fuzzy controller that picks a steering angle from obstacle distance and speed, with 12 rules, centroid output and an interactive simulator."></a>
-</p>
-<p>
   <a href="https://minghui2003.github.io/PCB_Drilling_ACO_PSO_GA_A202101/"><img src="assets/project-drilling.svg" width="100%" alt="PCB Drilling: ant colony, particle swarm and genetic algorithm find the shortest drilling route through 20 holes. ACO reaches the optimum 794.85 mm, so 480 boards finish 5.61 minutes early."></a>
 </p>
 <p>

@@ -361,10 +361,10 @@ def cny_layers(PX, SX, SY):
             rays += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>' % (cx, cy, x2, y2, col)
             rays += '<rect x="%.1f" y="%.1f" width="3" height="3" fill="%s"/>' % (x2 - 1.5, y2 - 1.5, col)
         return '<g class="fw" style="animation-delay:%.1fs">%s</g>' % (delay, rays)
-    back += burst(860, 190, 34, GOLD, 0) + burst(1150, 250, 26, '#ff6b5e', 1.3) + burst(470, 60, 22, GOLD, 2.2) + burst(760, 250, 18, '#ffb15c', 3.0)
+    back += burst(860, 190, 34, GOLD, 0) + burst(1150, 250, 26, '#ff6b5e', 1.3) + burst(470, 60, 22, GOLD, 2.2) + burst(700, 296, 16, '#ffb15c', 3.0)
     # --- 福 diamond sign ---
-    back += ('<g transform="translate(700 250) rotate(45)"><rect x="-26" y="-26" width="52" height="52" rx="4" fill="%s" stroke="%s" stroke-width="2"/></g>' % (RED, GOLD) +
-             '<text x="700" y="262" text-anchor="middle" style="font-family:%s;font-weight:900;font-size:34px;fill:%s">福</text>' % (CJK, GOLD))
+    back += ('<g transform="translate(812 262) rotate(45)"><rect x="-26" y="-26" width="52" height="52" rx="4" fill="%s" stroke="%s" stroke-width="2"/></g>' % (RED, GOLD) +
+             '<text x="812" y="274" text-anchor="middle" style="font-family:%s;font-weight:900;font-size:34px;fill:%s">福</text>' % (CJK, GOLD))
     # --- mandarin oranges by her feet ---
     oranges = ''
     for ox, oy in [(898, 278), (918, 284), (906, 266)]:
@@ -397,7 +397,7 @@ def cny_layers(PX, SX, SY):
 def banner():
     lines = ['mechanical engineering @ UKM', 'IoT, robotics & edge-AI builder',
              'national champion, ASEAN DSE 2026', ('gong xi fa cai, happy 2027!' if CNY else 'backpack, camera, curious mind')]
-    CW, T, X, Y = 15.6, 16.0, 100, 238
+    CW, T, X, Y = 19.2, 16.0, 100, 244     # 32px mono = 0.6em per char
     css = []
     clips, texts, carets = [], [], []
     for i, s in enumerate(lines):
@@ -410,9 +410,9 @@ def banner():
         css.append('@keyframes m%d { 0%% { transform: translateX(0); } %.2f%% { transform: translateX(0); animation-timing-function: steps(%d, end); } %.2f%% { transform: translateX(%.1fpx); } %.2f%% { transform: translateX(%.1fpx); animation-timing-function: steps(%d, end); } %.2f%% { transform: translateX(0); } 100%% { transform: translateX(0); } }'
                    % (i, a, n, a + 10.5, w, a + 20, w, n, a + 24.5))
         css.append('@keyframes v%d { 0%% { opacity: 0; } %.2f%% { opacity: 1; } %.2f%% { opacity: 0; } 100%% { opacity: 0; } }' % (i, a, a + 24.5))
-        clips.append('<clipPath id="cl%d"><rect id="c%d" x="%d" y="%d" height="40" width="0"/></clipPath>' % (i, i, X - 2, Y - 30))
-        texts.append('<text class="typed" x="%d" y="%d" textLength="%.1f" lengthAdjust="spacingAndGlyphs" clip-path="url(#cl%d)">%s</text>' % (X, Y, w, i, esc(s)))
-        carets.append('<g id="k%d"><rect class="caret" x="%d" y="%d" width="12" height="28" rx="1"/></g>' % (i, X + 1, Y - 23))
+        clips.append('<clipPath id="cl%d"><rect id="c%d" x="%d" y="%d" height="46" width="0"/></clipPath>' % (i, i, X - 2, Y - 36))
+        texts.append('<text class="typed" x="%d" y="%d" textLength="%.1f" lengthAdjust="spacing" clip-path="url(#cl%d)">%s</text>' % (X, Y, w, i, esc(s)))
+        carets.append('<g id="k%d"><rect class="caret" x="%d" y="%d" width="15" height="34" rx="1"/></g>' % (i, X + 1, Y - 28))
 
     PX, SX, SY = 7, 948, (48 if XMAS else 34)
     x_css, x_back, x_hat, x_front = xmas_layers(PX, SX, SY) if XMAS else (cny_layers(PX, SX, SY) if CNY else ('', '', '', ''))
@@ -456,11 +456,11 @@ def banner():
   @keyframes glow { from { opacity: .6; transform: scale(1); } to { opacity: 1; transform: scale(1.1); } }
   .dots { animation: drift 20s linear infinite; }
   @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-24px, -24px); } }
-  .hi { font: 700 16px %s; fill: %s; letter-spacing: 3px; }
-  .name { font-family: %s; font-weight: 800; font-size: 66px; letter-spacing: -2px; fill: %s; }
+  .hi { font: 700 20px %s; fill: %s; letter-spacing: 3px; }
+  .name { font-family: %s; font-weight: 800; font-size: 76px; letter-spacing: -2.4px; fill: %s; }
   .name tspan { fill: %s; }
-  .typed { font: 500 26px %s; fill: %s; }
-  .prompt { font: 700 26px %s; fill: %s; }
+  .typed { font: 500 32px %s; fill: %s; }
+  .prompt { font: 700 32px %s; fill: %s; }
   .caret { fill: %s; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50%% { opacity: 0; } }
   .hello { font-family: %s; font-weight: 800; font-size: 26px; fill: %s; letter-spacing: -.5px; }
@@ -504,8 +504,8 @@ def banner():
 <circle cx="1056" cy="168" r="122" fill="none" stroke="%s" stroke-opacity=".25" stroke-dasharray="4 8"/>
 %s
 %s
-<g class="in d1"><text class="hi" x="100" y="92">HI THERE, I&#8217;M</text></g>
-<g class="in d2"><text class="name" x="96" y="166">Wong Ming Hui<tspan>.</tspan></text></g>
+<g class="in d1"><text class="hi" x="100" y="94">HI THERE, I&#8217;M</text></g>
+<g class="in d2"><text class="name" x="94" y="172">Wong Ming Hui<tspan>.</tspan></text></g>
 <g class="in d3">
   <text class="prompt" x="68" y="%d">&#8250;</text>
   %s
@@ -1073,4 +1073,4 @@ def toolkit():
     save('toolkit.svg', svg)
 
 if __name__ == '__main__':
-    banner(); divider(); beacon(); fuzzy(); drilling(); pso(); quantum(); ur5e(); toolkit()
+    banner(); divider(); beacon(); drilling(); pso(); quantum(); ur5e(); toolkit()
